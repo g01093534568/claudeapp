@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>아티팩트</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+:root {
+  --bg: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+  --text: #1e293b;
+  --text-sub: #64748b;
+  --card-bg: #fff;
+  --search-bg: #fff;
+  --search-border: #e2e8f0;
+  --pill-bg: #fff;
+  --pill-border: #e2e8f0;
+  --pill-active-bg: #1e293b;
+  --pill-active-text: #fff;
+  --btn-bg: #1e293b;
+  --btn-bg-hover: #334155;
+  --btn-text: #fff;
+  --tab-border: #1e293b;
+  --shadow: rgba(0,0,0,.08);
+  --shadow-hover: rgba(0,0,0,.18);
+}
+body.dark {
+  --bg: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  --text: #e2e8f0;
+  --text-sub: #94a3b8;
+  --card-bg: #1e293b;
+  --search-bg: #334155;
+  --search-border: #475569;
+  --pill-bg: #334155;
+  --pill-border: #475569;
+  --pill-active-bg: #e2e8f0;
+  --pill-active-text: #0f172a;
+  --btn-bg: #e2e8f0;
+  --btn-bg-hover: #cbd5e1;
+  --btn-text: #0f172a;
+  --tab-border: #e2e8f0;
+  --shadow: rgba(0,0,0,.25);
+  --shadow-hover: rgba(0,0,0,.45);
+}
+body {
+  font-family: 'Noto Sans KR', -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  transition: background .4s, color .4s;
+}
+.wrap { max-width:1100px; margin:0 auto; padding:24px 32px 48px; }
+.header { display:flex; align-items:center; justify-content:space-between; margin-bottom:20px; }
+.header h1 { font-size:28px; font-weight:700; letter-spacing:-0.03em; }
+.header-right { display:flex; align-items:center; gap:10px; }
+.btn-new {
+  background:var(--btn-bg); color:var(--btn-text); border:none; border-radius:10px;
+  padding:10px 20px; font-size:14px; font-weight:600; cursor:pointer;
+  font-family:inherit; transition:all .3s;
+}
+.btn-new:hover { background:var(--btn-bg-hover); }
+.btn-theme {
+  width:42px; height:42px; border-radius:50%; border:none;
+  background:var(--btn-bg); color:var(--btn-text);
+  font-size:20px; cursor:pointer; display:flex; align-items:center; justify-content:center;
+  transition:all .3s; position:relative; overflow:hidden;
+}
+.btn-theme:hover { background:var(--btn-bg-hover); transform:rotate(20deg); }
+.btn-theme .icon { transition:transform .4s, opacity .3s; position:absolute; }
+.btn-theme .sun { opacity:0; transform:rotate(-90deg) scale(0.5); }
+.btn-theme .moon { opacity:1; transform:rotate(0deg) scale(1); }
+body.dark .btn-theme .sun { opacity:1; transform:rotate(0deg) scale(1); }
+body.dark .btn-theme .moon { opacity:0; transform:rotate(90deg) scale(0.5); }
+
+.sub-tabs { display:flex; gap:20px; margin-bottom:20px; font-size:14px; color:var(--text-sub); }
+.sub-tabs span:first-child { font-weight:600; color:var(--text); border-bottom:2px solid var(--tab-border); padding-bottom:4px; transition:all .3s; }
+.sub-tabs span { cursor:pointer; transition:color .3s; }
+.search {
+  width:100%; max-width:320px; padding:8px 14px; border-radius:10px;
+  border:1px solid var(--search-border); font-size:14px; outline:none;
+  background:var(--search-bg); color:var(--text);
+  font-family:inherit; transition:all .3s; margin-bottom:16px;
+}
+.search:focus { border-color:#94a3b8; }
+.search::placeholder { color:var(--text-sub); }
+.pills { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:24px; }
+.pill {
+  padding:6px 16px; border-radius:20px; font-size:13px; font-weight:500;
+  cursor:pointer; border:1px solid var(--pill-border); background:var(--pill-bg); color:var(--text-sub);
+  font-family:inherit; transition:all .2s;
+}
+.pill.active { background:var(--pill-active-bg); color:var(--pill-active-text); border-color:var(--pill-active-bg); }
+.grid {
+  display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
+  gap:20px;
+}
+.card {
+  border-radius:16px; overflow:hidden; background:var(--card-bg); cursor:pointer;
+  transition:transform .25s ease, box-shadow .25s ease, background .3s;
+  box-shadow:0 2px 8px var(--shadow);
+}
+.card:hover { transform:translateY(-6px); box-shadow:0 12px 32px var(--shadow-hover); }
+.card-thumb {
+  height:140px; display:flex; align-items:center; justify-content:center;
+  position:relative; overflow:hidden;
+}
+.card-thumb .glow { position:absolute; inset:0; opacity:.08; }
+.card-thumb .label { font-size:20px; font-weight:700; letter-spacing:-0.02em; position:relative; z-index:1; }
+.card-thumb .tag {
+  position:absolute; top:10px; right:12px; font-size:11px; font-weight:600;
+  padding:2px 8px; border-radius:6px; z-index:1;
+}
+.card-title {
+  padding:12px 14px 14px; font-size:14px; font-weight:600;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+.empty { text-align:center; padding:48px; color:var(--text-sub); font-size:15px; }
+.btn-first {
+  position:fixed; bottom:24px; left:24px;
+  background:var(--btn-bg); color:var(--btn-text); border:none; border-radius:12px;
+  padding:12px 24px; font-size:14px; font-weight:600;
+  cursor:pointer; font-family:inherit; transition:all .3s;
+  box-shadow:0 4px 16px var(--shadow);
+}
+.btn-first:hover { background:var(--btn-bg-hover); transform:translateY(-2px); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="header">
+    <h1>아티팩트</h1>
+    <div class="header-right">
+      <button class="btn-new">+ 새 아티팩트</button>
+      <button class="btn-theme" onclick="toggleTheme()">
+        <span class="icon moon">🌙</span>
+        <span class="icon sun">☀️</span>
+      </button>
+    </div>
+  </div>
+  <div class="sub-tabs"><span>영감</span><span>내 아티팩트</span></div>
+  <input class="search" placeholder="아티팩트 검색..." oninput="render()">
+  <div class="pills" id="pills"></div>
+  <div class="grid" id="grid"></div>
+  <button class="btn-first">first app</button>
+</div>
+<script>
+function toggleTheme(){ document.body.classList.toggle('dark'); }
+const categories=["전체","새로운 것 배우기","라이프 핵","게임하기","창의적으로 생각하기","휴식하기"];
+const artifacts=[
+  {title:"글쓰기 에디터",cat:"창의적으로 생각하기",color:"#2d5a3d",accent:"#4ade80",desc:"my colleague and I",tag:"Writing",dark:true},
+  {title:"PRD를 프로토타입으로",cat:"새로운 것 배우기",color:"#7c3aed",accent:"#a78bfa",desc:"PRD",tag:"Prototype",dark:true},
+  {title:"Slack 프로젝트 인사이트",cat:"새로운 것 배우기",color:"#1e293b",accent:"#38bdf8",desc:"🔍 onboarding",tag:"Slack",dark:true},
+  {title:"원시 노트 변환기",cat:"라이프 핵",color:"#f0f0f0",accent:"#94a3b8",desc:"📝 →",tag:"Notes",dark:false},
+  {title:"브레인스토밍 아이디어 생성기",cat:"창의적으로 생각하기",color:"#fbbf24",accent:"#f59e0b",desc:"❓",tag:"Ideas",dark:false},
+  {title:"플래시카드",cat:"새로운 것 배우기",color:"#fef3c7",accent:"#d97706",desc:"你好 hola",tag:"Flash",dark:false},
+  {title:"Anthropic 사무실 시뮬레이터",cat:"게임하기",color:"#e0f2fe",accent:"#0284c7",desc:"🏢 Office",tag:"Sim",dark:false},
+  {title:"CodeVerter",cat:"라이프 핵",color:"#f8fafc",accent:"#475569",desc:"Python ⇌ JS",tag:"Code",dark:false},
+  {title:"PyLingo",cat:"새로운 것 배우기",color:"#1a1a2e",accent:"#22c55e",desc:"Hello, World!",tag:"Python",dark:true},
+  {title:"분자 시뮬레이터",cat:"새로운 것 배우기",color:"#0f172a",accent:"#64748b",desc:"⚛️ Molecules",tag:"Science",dark:true},
+  {title:"QR 코드 생성기",cat:"라이프 핵",color:"#ffffff",accent:"#000000",desc:"📱 QR",tag:"QR",dark:false},
+  {title:"픽셀 어드벤처",cat:"게임하기",color:"#1e3a5f",accent:"#ef4444",desc:"🎮 Game",tag:"Game",dark:true},
+];
+let active="전체";
+function render(){
+  const q=document.querySelector('.search').value.toLowerCase();
+  document.getElementById('pills').innerHTML=categories.map(c=>`<button class="pill${c===active?' active':''}" onclick="active='${c}';render()">${c}</button>`).join('');
+  const filtered=artifacts.filter(a=>(active==="전체"||a.cat===active)&&(!q||a.title.toLowerCase().includes(q)));
+  const gh=document.getElementById('grid');
+  if(!filtered.length){gh.innerHTML='<div class="empty">검색 결과가 없습니다</div>';return;}
+  gh.innerHTML=filtered.map(a=>{
+    const tc=a.dark?'#fff':'#1e293b';
+    const tgc=a.dark?'rgba(255,255,255,.15)':'rgba(0,0,0,.08)';
+    return `<div class="card">
+      <div class="card-thumb" style="background:${a.color}">
+        <div class="glow" style="background:radial-gradient(circle at 30% 40%,${a.accent},transparent 60%)"></div>
+        <span class="label" style="color:${tc}">${a.desc}</span>
+        <span class="tag" style="background:${tgc};color:${tc}">${a.tag}</span>
+      </div>
+      <div class="card-title">${a.title}</div>
+    </div>`;
+  }).join('');
+}
+render();
+</script>
+</body>
+</html>
